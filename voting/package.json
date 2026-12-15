@@ -1,0 +1,36 @@
+{
+  "name": "@midnight-ntwrk/example-voting",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "compile": "node ../../scripts/compile-contracts.mjs",
+    "compile:fast": "node ../../scripts/compile-contracts.mjs --skip-zk"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.22.0",
+    "@midnightntwrk/midnight-js-contracts": "6.0.0",
+    "@midnightntwrk/midnight-js-http-client-proof-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-node-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-protocol": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "6.0.0",
+    "@midnightntwrk/midnight-js-utils": "6.0.0",
+    "pino": "^9.0.0",
+    "pino-pretty": "^13.0.0",
+    "rxjs": "^7.8.2",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.9",
+    "typescript": "^5.7.0"
+  },
+  "workspaces": [
+    "ui"
+  ]
+}

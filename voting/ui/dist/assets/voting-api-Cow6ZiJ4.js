@@ -1,0 +1,1 @@
+export{r as deployVoting}from"./voting-api-BcPHM4XZ.js";

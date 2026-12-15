@@ -1,0 +1,34 @@
+{
+  "version": { "major": 3, "minor": 1 },
+  "do_communications_commitment": true,
+  "inputs": [
+    { "name": "%_sk.0", "type": "Scalar<BLS12-381>" },
+    { "name": "%_sk.1", "type": "Scalar<BLS12-381>" }
+  ],
+  "outputs": [
+  ],
+  "instructions": [
+    { "op": "constrain_bits", "val": "%_sk.0", "bits": 8 },
+    { "op": "constrain_bits", "val": "%_sk.1", "bits": 248 },
+    { "op": "persistent_hash", "output": "%bytes.2", "alignment": [{ "tag": "atom", "value": { "length": 32, "tag": "bytes" } }, { "tag": "atom", "value": { "length": 32, "tag": "bytes" } }], "inputs": ["0x00", "0x766f74696e673a706b3a", "%_sk.0", "%_sk.1"] },
+    { "op": "bytes_into_natives", "outputs": ["%pubKey.3", "%pubKey.4"], "bytes": "%bytes.2" },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.5", "guard": null },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.6", "guard": null },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x30"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x50", "0x01", "0x01", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0c", "0x01", "0x20", "%t.5", "%t.6"] },
+    { "op": "test_eq", "output": "%t.7", "a": "%t.5", "b": "%pubKey.4" },
+    { "op": "test_eq", "output": "%t.8", "a": "%t.6", "b": "%pubKey.3" },
+    { "op": "cond_select", "output": "%t.9", "bit": "%t.7", "a": "%t.8", "b": "0x00" },
+    { "op": "assert", "cond": "%t.9" },
+    { "op": "public_input", "type": "Scalar<BLS12-381>", "output": "%t.10", "guard": null },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x30"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x50", "0x01", "0x01", "0x03"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x0c", "0x01", "0x01", "%t.10"] },
+    { "op": "test_eq", "output": "%t.11", "a": "%t.10", "b": "0x01" },
+    { "op": "assert", "cond": "%t.11" },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x10", "0x01", "0x01", "0x01", "0x03"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x11", "0x01", "0x01", "0x01", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x91"] }
+  ]
+}

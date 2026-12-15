@@ -1,0 +1,113 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+export enum VotingState {
+    CLOSED,
+    OPEN
+}
+
+export enum VoteChoice {
+    BAD,
+    WORSE,
+    TIE
+}
+
+export enum VotingResult {
+    UNSET,
+    CANDIDATE_0_WINS,
+    CANDIDATE_1_WINS,
+    TIE
+}
+
+export sealed ledger organizer: Bytes<32>;
+export sealed ledger candidate0: Opaque<"string">;
+export sealed ledger candidate1: Opaque<"string">;
+
+export ledger votingState: VotingState;
+export ledger registeredVoters: Set<Bytes<32>>;
+export ledger revealedVoters: Set<Bytes<32>>;
+export ledger hashedVoteMap: Map<Bytes<32>, Bytes<32>>;
+export ledger candidate0VoteCounter: Uint<16>;
+export ledger candidate1VoteCounter: Uint<16>;
+export ledger totalVoteCount: Uint<16>;
+export ledger winner: VotingResult;
+
+export circuit getDappPubKey(_sk: Bytes<32>): Bytes<32> {
+    return disclose(persistentHash<Vector<2, Bytes<32>>>([pad(32, "voting:pk:"), _sk]));
+}
+
+export circuit registerToVote(_sk: Bytes<32>): [] {
+    const pubKey = getDappPubKey(_sk);
+    assert(!registeredVoters.member(pubKey), "You are already registered");
+    registeredVoters.insert(pubKey);
+}
+
+export circuit openVoting(_sk: Bytes<32>): [] {
+    const pubKey = getDappPubKey(_sk);
+    assert(organizer == pubKey, "You are not the organizer");
+    assert(registeredVoters.size() > 0, "No voters registered");
+    assert(votingState == VotingState.CLOSED, "Voting already opened");
+    votingState = VotingState.OPEN;
+}
+
+export circuit commitVote(_sk: Bytes<32>, _currentVote: VoteChoice): [] {
+    assert(votingState == VotingState.OPEN, "Voting is closed");
+    const pubKey = getDappPubKey(_sk);
+    assert(registeredVoters.member(pubKey), "You are not registered to vote");
+    assert(!hashedVoteMap.member(pubKey), "Attempt to double vote");
+    const currentVote = disclose(_currentVote);
+    assert(currentVote == VoteChoice.BAD || currentVote == VoteChoice.WORSE, "Please provide a valid vote");
+
+    const hash = persistentCommit<VoteChoice>(currentVote, _sk);
+    hashedVoteMap.insert(pubKey, hash);
+    totalVoteCount = (totalVoteCount + 1) as Uint<16>;
+
+    if (totalVoteCount == registeredVoters.size()) {
+        votingState = VotingState.CLOSED;
+    }
+}
+
+export circuit closeVoting(_sk: Bytes<32>): [] {
+    const pubKey = getDappPubKey(_sk);
+    assert(organizer == pubKey, "You are not the organizer");
+    assert(votingState == VotingState.OPEN, "Voting is already closed");
+    votingState = VotingState.CLOSED;
+}
+
+export circuit revealVote(_sk: Bytes<32>, voteChoice: VoteChoice): [] {
+    assert(votingState == VotingState.CLOSED, "Voting is still open");
+    const pubKey = getDappPubKey(_sk);
+    assert(hashedVoteMap.member(pubKey), "Attempt to reveal a non-existent vote");
+    assert(!revealedVoters.member(pubKey), "Attempt to double reveal");
+
+    const commitHash = hashedVoteMap.lookup(pubKey);
+    const revealedChoice = disclose(voteChoice);
+    assert(persistentCommit<VoteChoice>(revealedChoice, _sk) == commitHash, "Attempt to reveal a different vote");
+
+    revealedVoters.insert(pubKey);
+    if (revealedChoice == VoteChoice.BAD) {
+        candidate0VoteCounter = (candidate0VoteCounter + 1) as Uint<16>;
+    } else if (revealedChoice == VoteChoice.WORSE) {
+        candidate1VoteCounter = (candidate1VoteCounter + 1) as Uint<16>;
+    }
+
+    if (candidate0VoteCounter > candidate1VoteCounter) {
+        winner = disclose(VotingResult.CANDIDATE_0_WINS);
+    } else if (candidate1VoteCounter > candidate0VoteCounter) {
+        winner = disclose(VotingResult.CANDIDATE_1_WINS);
+    } else {
+        winner = disclose(VotingResult.TIE);
+    }
+}
+
+constructor(_candidate0: Opaque<"string">, _candidate1: Opaque<"string">, _sk: Bytes<32>) {
+    organizer = getDappPubKey(_sk);
+    candidate0 = disclose(_candidate0);
+    candidate1 = disclose(_candidate1);
+    votingState = VotingState.CLOSED;
+    candidate0VoteCounter = 0;
+    candidate1VoteCounter = 0;
+    totalVoteCount = 0;
+    winner = disclose(VotingResult.UNSET);
+}

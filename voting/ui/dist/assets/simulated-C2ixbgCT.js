@@ -1,0 +1,1 @@
+export{n as connectSimWallet,i as simulatedProviders}from"./simulated-Ddnj-H4E.js";

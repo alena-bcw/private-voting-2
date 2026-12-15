@@ -1,0 +1,139 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.37.0",
+  "compiler-commit": "60d8bf03033698ffcad47d905f861fcfae639859",
+  "language-version": "0.29.0",
+  "runtime-version": "0.22.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 5150,
+      "hash": "f29d128da8173f4080ba6537150bcf6eae8a6a1c6819e2e84de968860b323838"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 4652,
+      "hash": "8abee13013d4ad8a1a27e27c33f08d80aa9eea14147fdbcc9f29a2035e95415c"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 123147,
+      "hash": "3fb9ce7e7373780d1b20a61edc6b7e3ff92cf0d3b2ec25a9955a6bf5bc8bc495"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 4021,
+      "hash": "b7ef9aaf31305d0d215a50a16753a682c8946b325f3be3cd634d20ac8c214bc4"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "closeVoting.bzkir": {
+      "type": "file",
+      "size": 550,
+      "hash": "4e48375d94eb3f631b3cebda3402bec0203161ad330071b8e8852e755e1d8c2d"
+    },
+    "closeVoting.zkir": {
+      "type": "file",
+      "size": 2117,
+      "hash": "58415e4fb08d55e65ab7290b7214c6e86b4f72a74a38ffc3d8c0f19b79915d7f"
+    },
+    "commitVote.bzkir": {
+      "type": "file",
+      "size": 1558,
+      "hash": "32dd3773dce23ef306255d0478f1ca445f50ff53ef925562ae6b975e53700a0d"
+    },
+    "commitVote.zkir": {
+      "type": "file",
+      "size": 5385,
+      "hash": "fee5bf60eed74005994a4e2cab7b5d13706a6167810a29cfb5099e398df4a979"
+    },
+    "openVoting.bzkir": {
+      "type": "file",
+      "size": 682,
+      "hash": "9f4733186a9f48c252525701c36ba97490cecb3d9d26664fc30c1838bb4d803d"
+    },
+    "openVoting.zkir": {
+      "type": "file",
+      "size": 2629,
+      "hash": "00b8fbf2b26e08528f4fd4062f6f71f3e298a3d89df2705ee79d3f5c99368e2b"
+    },
+    "registerToVote.bzkir": {
+      "type": "file",
+      "size": 486,
+      "hash": "b3de345c6bce416a1921c704411018c250aeaeac6f3cae047b02df8097e180da"
+    },
+    "registerToVote.zkir": {
+      "type": "file",
+      "size": 1744,
+      "hash": "a53a890aedeae7e653e0abb2da86fc68bfaa8f0e83f98bb0f17044b5ffd36853"
+    },
+    "revealVote.bzkir": {
+      "type": "file",
+      "size": 2753,
+      "hash": "cb0e07432f7602d39e74f274858efabe59efab75c097486162858932cc186f93"
+    },
+    "revealVote.zkir": {
+      "type": "file",
+      "size": 9184,
+      "hash": "e3da32fe969566060725c5f85f3ccd46acc20dbdd7d6d0e4ba32a1fba49e0d91"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "closeVoting.prover": {
+      "type": "file",
+      "size": 11277110,
+      "hash": "e9943d14cb79c741bb14894c8aba27e7a28f69b08e69d1cb3d79a646ddd62455"
+    },
+    "closeVoting.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "903b63b0c033aef776405771122173e0e243dc52a9f40c0afeb2599835062d83"
+    },
+    "commitVote.prover": {
+      "type": "file",
+      "size": 11278118,
+      "hash": "6d71a47f76a2be9ec25ae3c1fb9789d5d468077aa401bae93334e24480b15dba"
+    },
+    "commitVote.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "5e298ca69aff378f82d60ded16626ec28773e63894e5ffce1bbe57e51713ac79"
+    },
+    "openVoting.prover": {
+      "type": "file",
+      "size": 11277242,
+      "hash": "a8cad3ef9667f7081fa3ba8cf9feb9461cc6ee606ebeea2451bd0d4ede21c578"
+    },
+    "openVoting.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "d05840a18dd84416d0197e2d22cb3c25e24a8ef509bb011780fe113dbdb5e436"
+    },
+    "registerToVote.prover": {
+      "type": "file",
+      "size": 11277046,
+      "hash": "00b8bf4501514de6c9b4b752de22c00a6010d8e7f50956f66093b8832759bac0"
+    },
+    "registerToVote.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "47545a4051f2dfee87058ccea05243add0f7a2278ba103af54f4bf254169de17"
+    },
+    "revealVote.prover": {
+      "type": "file",
+      "size": 11279313,
+      "hash": "2a0a03a1e4a1b5f817afa9cd39c584eec2e99b19b74b3ea52103db786029cea7"
+    },
+    "revealVote.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "ae4056126f41c9dad8aeee70806fc113f988b8c191fe1ce655996f816c33df2b"
+    }
+  }
+}
